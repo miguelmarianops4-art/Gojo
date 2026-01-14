@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Painel</title>
+
+<style>
+*{box-sizing:border-box;font-family:Segoe UI,sans-serif}
+body{margin:0;background:radial-gradient(circle at top,#111,#000);color:#fff;height:100vh}
+
+/* caixas */
+.login-box,.panel-box{
+  width:90%;max-width:340px;margin:90px auto;
+  background:#1a1a1a;border-radius:16px;padding:20px;
+  box-shadow:0 0 30px rgba(0,0,0,.8);text-align:center
+}
+
+input{width:100%;padding:10px;margin:8px 0;border:none;border-radius:8px;background:#111;color:#fff}
+button{width:100%;padding:12px;border:none;border-radius:10px;background:#444;color:#fff;font-weight:bold;cursor:pointer}
+
+.section{
+  background:#333;margin-top:15px;padding:12px;border-radius:10px;
+  cursor:pointer;font-weight:bold
+}
+
+.checkbox-group{display:none;background:#222;padding:10px;border-radius:10px;margin-top:8px;text-align:left}
+.checkbox-group label{display:block;padding:8px;border-radius:8px;transition:.25s}
+
+/* animação ativado */
+.checkbox-group label.active{
+  background:linear-gradient(90deg,#003322,#006644);
+  animation:pulse .6s ease;
+}
+.checkbox-group input{margin-right:6px}
+.checkbox-group span{transition:.25s}
+.checkbox-group input:checked + span{
+  color:#00ff9d;text-shadow:0 0 10px #00ff9d;
+}
+
+@keyframes pulse{
+  0%{box-shadow:0 0 0 rgba(0,255,157,0)}
+  50%{box-shadow:0 0 18px rgba(0,255,157,.9)}
+  100%{box-shadow:0 0 0 rgba(0,255,157,0)}
+}
+
+#ativados{margin-top:15px;font-size:14px;opacity:.85}
+
+/* GOJO */
+.gojo-mini{
+  position:fixed;
+  bottom:12px;
+  right:12px;
+  width:90px;
+  pointer-events:none;
+  animation:float 3s ease-in-out infinite;
+  filter:drop-shadow(0 0 12px #00aaff);
+  opacity:.9;
+}
+.gojo-mini img{width:100%;border-radius:12px}
+
+@keyframes float{
+  0%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+  100%{transform:translateY(0)}
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box" id="loginBox">
+  <h2>Login</h2>
+  <input id="user" placeholder="Usuário">
+  <input id="pass" type="password" placeholder="Senha">
+  <button onclick="login()">Entrar</button>
+  <p id="error" style="display:none;color:red">Usuário ou senha incorretos</p>
+</div>
+
+<div class="panel-box" id="panelBox" style="display:none;">
+  <h2>Painel</h2>
+
+  <div class="section" onclick="toggleSection('adv')">Sistema Avançado</div>
+  <div class="checkbox-group" id="adv">
+    <label><input type="checkbox" value="120 FPS"><span>120 FPS</span></label>
+    <label><input type="checkbox" value="No Recoil"><span>No Recoil</span></label>
+  </div>
+
+  <div class="section" onclick="toggleSection('aim')">Ajuste de Mira</div>
+  <div class="checkbox-group" id="aim">
+    <label><input type="checkbox" value="Aimbot 90%"><span>Aimbot 90%</span></label>
+    <label><input type="checkbox" value="Head Trick"><span>Head Trick</span></label>
+    <label><input type="checkbox" value="No recuo aim"><span>No recuo aim</span></label>
+  </div>
+
+  <div id="ativados">Nenhum ativo</div>
+</div>
+
+<!-- GOJO -->
+<div class="gojo-mini">
+  <img src="gojo.png" alt="Gojo">
+</div>
+
+<script>
+function login(){
+  if(user.value==="mig" && pass.value==="v1"){
+    loginBox.style.display="none";
+    panelBox.style.display="block";
+  } else error.style.display="block";
+}
+
+function toggleSection(id){
+  const box=document.getElementById(id);
+  box.style.display = box.style.display==="block" ? "none" : "block";
+}
+
+document.querySelectorAll("input[type=checkbox]").forEach(c=>{
+  c.addEventListener("change",function(){
+    this.parentElement.classList.toggle("active",this.checked);
+    updateList();
+  });
+});
+
+function updateList(){
+  const ativos=[...document.querySelectorAll("input[type=checkbox]:checked")].map(e=>e.value);
+  ativados.innerHTML = ativos.length
+    ? "Ativos:<br>• " + ativos.join("<br>• ")
+    : "Nenhum ativo";
+}
+</script>
+
+</body>
+</html>
